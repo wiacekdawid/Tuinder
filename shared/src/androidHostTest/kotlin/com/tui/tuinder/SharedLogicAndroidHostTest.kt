@@ -1,12 +1,12 @@
 package com.tui.tuinder
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class SharedLogicAndroidHostTest {
 
     @Test
-    fun example() {
-        assertEquals(3, 1 + 2)
+    fun placeholder() {
+        assertTrue(true)
     }
 }
