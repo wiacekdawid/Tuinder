@@ -128,15 +128,9 @@ private fun ColumnScope.SwipeContent(
 
 @Composable
 private fun ActionButton(label: String, color: Color, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(containerColor = color),
-        contentPadding = PaddingValues(0.dp),
-        modifier = Modifier.size(64.dp)
-    ) {
-        Text(text = label, fontSize = 24.sp, color = Color.White)
-    }
+    // TODO [Exercise 3c]: Display a circular button of size 64.dp with the given background colour.
+    //  Hint: use Button with CircleShape, ButtonDefaults.buttonColors(containerColor = color),
+    //  contentPadding = PaddingValues(0.dp) to centre the icon, and a Text inside showing label.
 }
 
 @Composable

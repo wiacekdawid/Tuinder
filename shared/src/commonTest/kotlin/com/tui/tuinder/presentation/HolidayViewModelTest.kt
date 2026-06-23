@@ -79,8 +79,8 @@ class HolidayViewModelTest {
         val viewModel = buildViewModel()
         viewModel.onSwipeRight()
         val state = viewModel.uiState.value
-        assertEquals(1, state.currentIndex)
-        assertEquals(1, state.likedCount)
+        // TODO [Exercise 2a]: Assert that currentIndex is 1 after swiping right
+        // TODO [Exercise 2a]: Assert that likedCount is 1 after swiping right
     }
 
     @Test
@@ -88,26 +88,26 @@ class HolidayViewModelTest {
         val viewModel = buildViewModel()
         viewModel.onSwipeLeft()
         val state = viewModel.uiState.value
-        assertEquals(1, state.currentIndex)
-        assertEquals(0, state.likedCount)
+        // TODO [Exercise 2b]: Assert that currentIndex is 1 after swiping left
+        // TODO [Exercise 2b]: Assert that likedCount is still 0 (swipe left does not like)
     }
 
     @Test
     fun `swiping all cards marks state as finished`() {
         val viewModel = buildViewModel()
         repeat(fakeHolidays.size) { viewModel.onSwipeRight() }
-        assertTrue(viewModel.uiState.value.isFinished)
-        assertNull(viewModel.uiState.value.currentHoliday)
+        // TODO [Exercise 2c]: Assert that isFinished is true once all cards have been swiped
+        // TODO [Exercise 2c]: Assert that currentHoliday is null when there are no more cards
     }
 
     @Test
     fun `remaining count decreases on each swipe`() {
         val viewModel = buildViewModel()
-        assertEquals(3, viewModel.uiState.value.remaining)
+        // TODO [Exercise 2d]: Assert that remaining starts at 3 (fakeHolidays.size)
         viewModel.onSwipeLeft()
-        assertEquals(2, viewModel.uiState.value.remaining)
+        // TODO [Exercise 2d]: Assert that remaining is 2 after one swipe
         viewModel.onSwipeRight()
-        assertEquals(1, viewModel.uiState.value.remaining)
+        // TODO [Exercise 2d]: Assert that remaining is 1 after two swipes
     }
 
     @Test

@@ -274,39 +274,16 @@ private fun HolidayCardContent(holiday: Holiday) {
 
 @Composable
 private fun DealBadge(text: String) {
-    Surface(
-        shape = RoundedCornerShape(6.dp),
-        color = Color(0xFFD40E14)
-    ) {
-        Text(
-            text = "🔥 $text",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = Color.White,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-        )
-    }
+    // TODO [Exercise 3a]: Display a red rounded badge showing "🔥 $text".
+    //  Hint: use Surface with RoundedCornerShape(6.dp) and color Color(0xFFD40E14),
+    //  then place a Text inside with white colour and horizontal/vertical padding.
 }
 
 @Composable
 private fun BoardBadge(board: String) {
-    val color = when (board) {
-        "All Inclusive" -> Color(0xFF27AE60)
-        "Half Board" -> Color(0xFFE67E22)
-        else -> Color(0xFF2980B9)
-    }
-    Surface(
-        shape = RoundedCornerShape(6.dp),
-        color = color.copy(alpha = 0.9f)
-    ) {
-        Text(
-            text = board,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = Color.White,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-        )
-    }
+    // TODO [Exercise 3b]: Display a coloured rounded badge showing the board type (e.g. "All Inclusive").
+    //  Hint: pick a colour based on the board value — green for "All Inclusive",
+    //  orange for "Half Board", blue otherwise. Then use Surface + Text like DealBadge.
 }
 
 @Composable

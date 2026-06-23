@@ -48,18 +48,12 @@ class HolidayViewModel(
     }
 
     fun onSwipeRight() {
-        val holiday = _uiState.value.currentHoliday ?: return
-        viewModelScope.launch {
-            swipeHolidayUseCase(holiday.id, liked = true)
-            _uiState.update { it.copy(currentIndex = it.currentIndex + 1, likedCount = it.likedCount + 1) }
-        }
+        // TODO [Exercise 1a]: Record that the user liked this holiday using swipeHolidayUseCase,
+        //  then advance to the next card by incrementing currentIndex and likedCount.
     }
 
     fun onSwipeLeft() {
-        val holiday = _uiState.value.currentHoliday ?: return
-        viewModelScope.launch {
-            swipeHolidayUseCase(holiday.id, liked = false)
-            _uiState.update { it.copy(currentIndex = it.currentIndex + 1) }
-        }
+        // TODO [Exercise 1b]: Record that the user disliked this holiday using swipeHolidayUseCase,
+        //  then advance to the next card by incrementing currentIndex.
     }
 }
