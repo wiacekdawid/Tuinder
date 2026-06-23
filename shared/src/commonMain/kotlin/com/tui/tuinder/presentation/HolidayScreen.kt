@@ -27,13 +27,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 fun HolidayScreen(viewModel: HolidayViewModel, modifier: Modifier = Modifier) {
     val uiState by viewModel.uiState.collectAsState()
+    HolidayScreenContent(
+        uiState = uiState,
+        onSwipeLeft = viewModel::onSwipeLeft,
+        onSwipeRight = viewModel::onSwipeRight,
+        onRetry = viewModel::loadHolidays,
+        modifier = modifier
+    )
+}
 
+@Composable
+fun HolidayScreenContent(
+    uiState: HolidayUiState,
+    onSwipeLeft: () -> Unit = {},
+    onSwipeRight: () -> Unit = {},
+    onRetry: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .padding(16.dp),
@@ -50,17 +67,17 @@ fun HolidayScreen(viewModel: HolidayViewModel, modifier: Modifier = Modifier) {
             uiState.isLoading -> LoadingContent()
             uiState.error != null -> ErrorContent(
                 message = uiState.error!!,
-                onRetry = viewModel::loadHolidays
+                onRetry = onRetry
             )
             uiState.isFinished -> FinishedContent(
                 likedCount = uiState.likedCount,
                 total = uiState.holidays.size,
-                onRestart = viewModel::loadHolidays
+                onRestart = onRetry
             )
             else -> SwipeContent(
                 uiState = uiState,
-                onSwipeLeft = viewModel::onSwipeLeft,
-                onSwipeRight = viewModel::onSwipeRight
+                onSwipeLeft = onSwipeLeft,
+                onSwipeRight = onSwipeRight
             )
         }
     }
@@ -200,5 +217,34 @@ private fun FinishedContent(likedCount: Int, total: Int, onRestart: () -> Unit) 
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B115C))
             ) { Text("Start Over") }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HolidayScreenPreview() {
+    MaterialTheme {
+        HolidayScreenContent(
+            uiState = HolidayUiState(
+                holidays = listOf(
+                    com.tui.tuinder.domain.model.Holiday(
+                        id = "1",
+                        name = "Sunny Beach Resort",
+                        location = "Mallorca, Spain",
+                        pricePerPerson = 499.0,
+                        previousPrice = 599.0,
+                        discountText = "Save £100",
+                        rating = 4.5,
+                        board = "All Inclusive",
+                        deal = "Early Bird",
+                        imageUrl = "",
+                        features = listOf("Pool", "Spa", "Beach"),
+                        durationInNights = 7
+                    )
+                ),
+                currentIndex = 0,
+                likedCount = 2
+            )
+        )
     }
 }
