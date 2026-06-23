@@ -5,6 +5,7 @@ import com.tui.tuinder.domain.repository.HolidayRepository
 import com.tui.tuinder.domain.usecase.GetHolidaysUseCase
 import com.tui.tuinder.domain.usecase.SwipeHolidayUseCase
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -19,12 +20,20 @@ import kotlin.test.assertTrue
 
 class HolidayViewModelTest {
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private val testDispatcher = UnconfinedTestDispatcher()
 
+    private fun holiday(id: String, name: String) = Holiday(
+        id = id, name = name, location = "Greece",
+        pricePerPerson = 999.0, previousPrice = 1200.0, discountText = "£201 off",
+        rating = 4.3, board = "All Inclusive", deal = null,
+        imageUrl = "", features = listOf("Pool", "Beach"), durationInNights = 7
+    )
+
     private val fakeHolidays = listOf(
-        Holiday("1", "Christmas", "December 25", "United States", "A winter holiday."),
-        Holiday("2", "Diwali", "November 1", "India", "Festival of Lights."),
-        Holiday("3", "Carnival", "February 28", "Brazil", "Colorful parade festival.")
+        holiday("1", "Hotel Alpha"),
+        holiday("2", "Hotel Beta"),
+        holiday("3", "Hotel Gamma")
     )
 
     private val fakeRepository = object : HolidayRepository {
@@ -38,11 +47,13 @@ class HolidayViewModelTest {
         swipeHolidayUseCase = SwipeHolidayUseCase(fakeRepository)
     )
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @AfterTest
     fun tearDown() {
         Dispatchers.resetMain()

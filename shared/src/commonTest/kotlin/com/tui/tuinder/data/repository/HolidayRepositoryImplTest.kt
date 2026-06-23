@@ -23,30 +23,37 @@ class HolidayRepositoryImplTest {
         holidays.forEach { holiday ->
             assertTrue(holiday.id.isNotEmpty(), "id must not be empty")
             assertTrue(holiday.name.isNotEmpty(), "name must not be empty")
-            assertTrue(holiday.date.isNotEmpty(), "date must not be empty")
-            assertTrue(holiday.country.isNotEmpty(), "country must not be empty")
-            assertTrue(holiday.description.isNotEmpty(), "description must not be empty")
+            assertTrue(holiday.location.isNotEmpty(), "location must not be empty")
+            assertTrue(holiday.board.isNotEmpty(), "board must not be empty")
+            assertTrue(holiday.features.isNotEmpty(), "features must not be empty")
+            assertTrue(holiday.pricePerPerson > 0, "price must be positive")
         }
     }
 
     @Test
     fun `likeHoliday does not throw`() = runTest {
-        repository.getHolidays()
-        repository.likeHoliday("1")
+        repository.likeHoliday("026470T")
     }
 
     @Test
     fun `dislikeHoliday does not throw`() = runTest {
-        repository.getHolidays()
-        repository.dislikeHoliday("1")
+        repository.dislikeHoliday("026470T")
     }
 
     @Test
     fun `DTOs are correctly mapped to domain models`() = runTest {
         val holidays = repository.getHolidays()
         val first = holidays.first()
-        assertEquals("1", first.id)
-        assertEquals("Christmas", first.name)
-        assertEquals("United States", first.country)
+        assertEquals("026470T", first.id)
+        assertEquals("TUI BLUE Sensatori Atlantica Caldera Palace", first.name)
+        assertEquals("Lyttos Beach, Crete, Greece", first.location)
+        assertEquals(1378.0, first.pricePerPerson)
+        assertEquals(7, first.durationInNights)
+    }
+
+    @Test
+    fun `all holidays are loaded`() = runTest {
+        val holidays = repository.getHolidays()
+        assertEquals(50, holidays.size)
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -105,13 +106,13 @@ private fun ColumnScope.SwipeContent(
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ActionButton(label = "✕", color = Color(0xFFE74C3C), onClick = onSwipeLeft)
+        ActionButton(label = "✕", color = Color(0xFFD40E14), onClick = onSwipeLeft)
         Text(
             text = "❤️ Liked: ${uiState.likedCount}",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold
         )
-        ActionButton(label = "♥", color = Color(0xFF2ECC71), onClick = onSwipeRight)
+        ActionButton(label = "♥", color = Color(0xFF1B115C), onClick = onSwipeRight)
     }
 
     Spacer(modifier = Modifier.height(8.dp))
@@ -131,6 +132,7 @@ private fun ActionButton(label: String, color: Color, onClick: () -> Unit) {
         onClick = onClick,
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(containerColor = color),
+        contentPadding = PaddingValues(0.dp),
         modifier = Modifier.size(64.dp)
     ) {
         Text(text = label, fontSize = 24.sp, color = Color.White)
@@ -167,7 +169,10 @@ private fun ErrorContent(message: String, onRetry: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Button(onClick = onRetry) { Text("Try Again") }
+            Button(
+                onClick = onRetry,
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B115C))
+            ) { Text("Try Again") }
         }
     }
 }
@@ -190,7 +195,10 @@ private fun FinishedContent(likedCount: Int, total: Int, onRestart: () -> Unit) 
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Button(onClick = onRestart) { Text("Start Over") }
+            Button(
+                onClick = onRestart,
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B115C))
+            ) { Text("Start Over") }
         }
     }
 }

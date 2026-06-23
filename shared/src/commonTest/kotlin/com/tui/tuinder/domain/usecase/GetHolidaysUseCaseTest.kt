@@ -10,8 +10,8 @@ import kotlin.test.assertFailsWith
 class GetHolidaysUseCaseTest {
 
     private val fakeHolidays = listOf(
-        Holiday("1", "Christmas", "December 25", "United States", "A winter holiday."),
-        Holiday("2", "Diwali", "November 1", "India", "Festival of Lights.")
+        Holiday("026470T", "TUI BLUE Sensatori", "Crete, Greece", 1378.0, 1937.0, "£559 off", 4.2, "All Inclusive", null, "", listOf("Beachfront"), 7),
+        Holiday("029476T", "TUI BLUE Nastro Azzurro", "Sorrento, Italy", 1250.0, 1888.0, "£638 off", 4.5, "All Inclusive", null, "", listOf("Rooftop bar"), 7)
     )
 
     private val successRepository = object : HolidayRepository {
